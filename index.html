@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Chavín de Huántar - Pre-Policial Militar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde-militar: #2d5016;
+            --amarillo-oro: #ffd700;
+            --verde-oscuro: #1a3409;
+            --gris-claro: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navegación */
+        nav {
+            background: linear-gradient(135deg, var(--verde-militar), var(--verde-oscuro));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .escudo {
+            width: 60px;
+            height: 60px;
+            background: var(--amarillo-oro);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 3px solid white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: var(--amarillo-oro);
+            color: var(--verde-militar);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(26, 52, 9, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232d5016" width="1200" height="600"/><text x="600" y="300" font-size="100" fill="%23ffd700" text-anchor="middle" font-weight="bold">FORMACIÓN</text><text x="600" y="380" font-size="80" fill="%23ffffff" text-anchor="middle">MILITAR</text></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-button {
+            background: var(--amarillo-oro);
+            color: var(--verde-militar);
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Secciones */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--verde-militar);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--amarillo-oro);
+        }
+
+        /* Estadísticas */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--verde-militar), var(--verde-oscuro));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--amarillo-oro);
+        }
+
+        /* Programas */
+        .programas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .programa-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .programa-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--amarillo-oro);
+            box-shadow: 0 10px 30px rgba(45, 80, 22, 0.3);
+        }
+
+        .programa-icon {
+            background: linear-gradient(135deg, var(--verde-militar), var(--verde-oscuro));
+            color: var(--amarillo-oro);
+            padding: 2rem;
+            font-size: 3rem;
+            text-align: center;
+        }
+
+        .programa-content {
+            padding: 2rem;
+        }
+
+        .programa-content h3 {
+            color: var(--verde-militar);
+            margin-bottom: 1rem;
+        }
+
+        /* Valores */
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .valor-card {
+            background: var(--gris-claro);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid var(--amarillo-oro);
+            transition: all 0.3s;
+        }
+
+        .valor-card:hover {
+            background: var(--verde-militar);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .valor-card i {
+            font-size: 3rem;
+            color: var(--amarillo-oro);
+            margin-bottom: 1rem;
+        }
+
+        /* Galería */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, var(--verde-oscuro));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: all 0.3s;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            transform: translateY(0);
+        }
+
+        /* Testimonios */
+        .testimonios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonio-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            border-top: 5px solid var(--amarillo-oro);
+        }
+
+        .testimonio-card i.quote {
+            font-size: 3rem;
+            color: var(--amarillo-oro);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .testimonio-autor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .testimonio-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--verde-militar);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amarillo-oro);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Formulario */
+        .form-container {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--verde-militar);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--gris-claro);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--amarillo-oro);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--verde-militar), var(--verde-oscuro));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--amarillo-oro);
+            color: var(--verde-militar);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Mapa */
+        .mapa-container {
+            margin-top: 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* Redes Sociales */
+        .social-section {
+            background: var(--gris-claro);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .social-btn.facebook { background: #1877f2; }
+        .social-btn.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-btn.twitter { background: #1da1f2; }
+        .social-btn.youtube { background: #ff0000; }
+        .social-btn.tiktok { background: #000000; }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-militar));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--amarillo-oro);
+            margin-bottom: 1rem;
+        }
+
+        /* Asistente Virtual */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--verde-militar), var(--verde-oscuro));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amarillo-oro);
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 998;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--verde-militar), var(--verde-oscuro));
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: var(--gris-claro);
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .chat-message.bot {
+            background: white;
+            margin-right: auto;
+        }
+
+        .chat-message.user {
+            background: var(--verde-militar);
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--gris-claro);
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chat-send {
+            background: var(--verde-militar);
+            color: var(--amarillo-oro);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-send:hover {
+            background: var(--amarillo-oro);
+            color: var(--verde-militar);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .chat-window {
+                width: 100%;
+                right: 0;
+                left: 0;
+                bottom: 100px;
+                border-radius: 15px 15px 0 0;
+            }
+        }
+
+        .bg-alt {
+            background: var(--gris-claro);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="escudo">🛡️</div>
+                <div>
+                    <h2>Colegio Chavín de Huántar</h2>
+                    <p style="font-size: 0.9rem; opacity: 0.9;">Pre-Policial Militar</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#programas">Programas</a></li>
+                <li><a href="#valores">Valores</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>FORJANDO LÍDERES DEL MAÑANA</h1>
+            <p>Disciplina • Honor • Excelencia Académica</p>
+            <a href="#contacto" class="cta-button">¡INSCRÍBETE AHORA!</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 2rem auto;">
+            El Colegio Chavín de Huántar es una institución educativa comprometida con la formación integral de futuros líderes. Combinamos excelencia académica con valores militares para desarrollar ciudadanos disciplinados, responsables y patriotas.
+        </p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">25+</div>
+                <p>Años de Trayectoria</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1500+</div>
+                <p>Cadetes Formados</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <p>Índice de Aprobación</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <p>Compromiso con la Excelencia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programas -->
+    <section id="programas" class="bg-alt">
+        <h2 class="section-title">Nuestros Programas</h2>
+        <div class="programas-grid">
+            <div class="programa-card">
+                <div class="programa-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="programa-content">
+                    <h3>Formación Académica</h3>
+                    <p>Currículo completo con énfasis en matemáticas, ciencias, comunicación y desarrollo del pensamiento crítico.</p>
+                </div>
+            </div>
+            <div class="programa-card">
+                <div class="programa-icon"><i class="fas fa-running"></i></div>
+                <div class="programa-content">
+                    <h3>Entrenamiento Físico</h3>
+                    <p>Programa integral de acondicionamiento físico, disciplina corporal y desarrollo de resistencia.</p>
+                </div>
+            </div>
+            <div class="programa-card">
+                <div class="programa-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="programa-content">
+                    <h3>Orden Cerrado</h3>
+                    <p>Instrucción militar básica, ceremonias, formaciones y protocolo institucional.</p>
+                </div>
+            </div>
+            <div class="programa-card">
+                <div class="programa-icon"><i class="fas fa-user-tie"></i></div>
+                <div class="programa-content">
+                    <h3>Liderazgo</h3>
+                    <p>Desarrollo de habilidades de liderazgo, trabajo en equipo y toma de decisiones estratégicas.</p>
+                </div>
+            </div>
+            <div class="programa-card">
+                <div class="programa-icon"><i class="fas fa-first-aid"></i></div>
+                <div class="programa-content">
+                    <h3>Primeros Auxilios</h3>
+                    <p>Capacitación en atención de emergencias, rescate básico y cuidados médicos iniciales.</p>
+                </div>
+            </div>
+            <div class="programa-card">
+                <div class="programa-icon"><i class="fas fa-flag"></i></div>
+                <div class="programa-content">
+                    <h3>Valores Cívicos</h3>
+                    <p>Formación en ciudadanía, patriotismo, historia nacional y responsabilidad social.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores -->
+    <section id="valores">
+        <h2 class="section-title">Nuestros Valores</h2>
+        <div class="valores-grid">
+            <div class="valor-card">
+                <i class="fas fa-medal"></i>
+                <h3>Honor</h3>
+                <p>Actuamos con integridad y rectitud en todo momento</p>
+            </div>
+            <div class="valor-card">
+                <i class="fas fa-list-check"></i>
+                <h3>Disciplina</h3>
+                <p>Cultivamos el orden y la responsabilidad</p>
+            </div>
+            <div class="valor-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Lealtad</h3>
+                <p>Compromiso con nuestra institución y patria</p>
+            </div>
+            <div class="valor-card">
+                <i class="fas fa-heart"></i>
+                <h3>Respeto</h3>
+                <p>Valoramos a cada miembro de nuestra comunidad</p>
+            </div>
+            <div class="valor-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Excelencia</h3>
+                <p>Buscamos la mejora continua en todo</p>
+            </div>
+            <div class="valor-card">
+                <i class="fas fa-users"></i>
+                <h3>Compañerismo</h3>
+                <p>Fortalecemos los lazos de hermandad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="bg-alt">
+        <h2 class="section-title">Galería Fotográfica</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232d5016' width='400' height='300'/><text x='200' y='150' font-size='40' fill='%23ffd700' text-anchor='middle' font-weight='bold'>FORMACIÓN</text></svg>" alt="Formación Militar">
+                <div class="galeria-overlay">
+                    <h4>Formación Militar</h4>
+                    <p>Cadetes en orden cerrado</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a3409' width='400' height='300'/><text x='200' y='150' font-size='35' fill='%23ffd700' text-anchor='middle' font-weight='bold'>ENTRENAMIENTO</text></svg>" alt="Entrenamiento">
+                <div class="galeria-overlay">
+                    <h4>Entrenamiento Físico</h4>
+                    <p>Desarrollo de resistencia</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232d5016' width='400' height='300'/><text x='200' y='150' font-size='40' fill='%23ffd700' text-anchor='middle' font-weight='bold'>CEREMONIA</text></svg>" alt="Ceremonia">
+                <div class="galeria-overlay">
+                    <h4>Ceremonias</h4>
+                    <p>Actos cívicos y patrióticos</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a3409' width='400' height='300'/><text x='200' y='150' font-size='40' fill='%23ffd700' text-anchor='middle' font-weight='bold'>ACADEMIA</text></svg>" alt="Academia">
+                <div class="galeria-overlay">
+                    <h4>Clases Académicas</h4>
+                    <p>Excelencia educativa</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232d5016' width='400' height='300'/><text x='200' y='150' font-size='40' fill='%23ffd700' text-anchor='middle' font-weight='bold'>DEPORTES</text></svg>" alt="Deportes">
+                <div class="galeria-overlay">
+                    <h4>Actividades Deportivas</h4>
+                    <p>Competencias y torneos</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a3409' width='400' height='300'/><text x='200' y='150' font-size='40' fill='%23ffd700' text-anchor='middle' font-weight='bold'>GRADUACIÓN</text></svg>" alt="Graduación">
+                <div class="galeria-overlay">
+                    <h4>Ceremonia de Graduación</h4>
+                    <p>Promociones exitosas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios">
+        <h2 class="section-title">Testimonios</h2>
+        <div class="testimonios-container">
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"El Colegio Chavín de Huántar transformó la vida de mi hijo. Ahora es un joven disciplinado, respetuoso y con metas claras. Estoy orgullosa de ver su desarrollo académico y personal."</p>
+                <div class="testimonio-autor">
+                    <div class="testimonio-avatar">M.R.</div>
+                    <div>
+                        <strong>María Rodríguez</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Madre de Cadete</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"Gracias a la formación recibida, ingresé a la Escuela de Oficiales de la PNP. Los valores y la disciplina que aprendí en Chavín fueron fundamentales para mi éxito."</p>
+                <div class="testimonio-autor">
+                    <div class="testimonio-avatar">C.M.</div>
+                    <div>
+                        <strong>Carlos Mendoza</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Egresado Promoción 2020</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"El ambiente de respeto y camaradería es excepcional. Mi hija desarrolló habilidades de liderazgo que nunca imaginé. Es la mejor inversión en su educación."</p>
+                <div class="testimonio-autor">
+                    <div class="testimonio-avatar">L.T.</div>
+                    <div>
+                        <strong>Luis Torres</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Padre de Cadete</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"Ser parte del Colegio Chavín me enseñó el verdadero significado del honor y la responsabilidad. Aquí encontré mi vocación de servir al país."</p>
+                <div class="testimonio-autor">
+                    <div class="testimonio-avatar">A.G.</div>
+                    <div>
+                        <strong>Ana Gutiérrez</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Cadete de 5to Año</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"La preparación integral que recibí me permitió ingresar a la universidad en el primer puesto. La excelencia académica es real en esta institución."</p>
+                <div class="testimonio-autor">
+                    <div class="testimonio-avatar">J.S.</div>
+                    <div>
+                        <strong>Jorge Sánchez</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Egresado Promoción 2022</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right quote"></i>
+                <p>"Los profesores son excelentes y se preocupan genuinamente por el desarrollo de cada cadete. Mi hijo encontró aquí su segundo hogar."</p>
+                <div class="testimonio-autor">
+                    <div class="testimonio-avatar">P.V.</div>
+                    <div>
+                        <strong>Patricia Vargas</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Madre de Cadete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociales -->
+    <div class="social-section">
+        <h2 class="section-title">Síguenos en Redes Sociales</h2>
+        <p style="font-size: 1.1rem; margin-top: 1rem;">Mantente informado de todas nuestras actividades y eventos</p>
+        <div class="social-buttons">
+            <a href="https://facebook.com" target="_blank" class="social-btn facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="social-btn instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="social-btn twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" class="social-btn youtube" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-btn tiktok" title="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="bg-alt">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="form-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo *</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="asunto">Asunto *</label>
+                    <select id="asunto" name="asunto" required>
+                        <option value="">Seleccione un asunto</option>
+                        <option value="admision">Proceso de Admisión</option>
+                        <option value="informacion">Información General</option>
+                        <option value="visita">Agendar Visita</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                </button>
+            </form>
+        </div>
+
+        <!-- Mapa -->
+        <div class="mapa-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62426.68635287644!2d-77.0427499!3d-12.0463731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c852c5d6f5d5%3A0xba7c6f8e2d3d7c8d!2sLima%2C%20Peru!5e0!3m2!1sen!2sus!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="color: var(--verde-militar);"></i> <strong>Dirección:</strong> Av. Principal 123, Lima, Perú</p>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fas fa-phone" style="color: var(--verde-militar);"></i> <strong>Teléfono:</strong> +51 1 234 5678</p>
+            <p style="font-size: 1.1rem;"><i class="fas fa-envelope" style="color: var(--verde-militar);"></i> <strong>Email:</strong> info@chavindelhuantar.edu.pe</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Colegio Chavín de Huántar</h3>
+                <p>Formando líderes con disciplina, honor y excelencia académica desde 1999.</p>
+                <div class="escudo" style="margin: 1rem auto; width: 80px; height: 80px;">🛡️</div>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <p><a href="#nosotros" style="color: white; text-decoration: none;">Sobre Nosotros</a></p>
+                <p><a href="#programas" style="color: white; text-decoration: none;">Programas</a></p>
+                <p><a href="#admision" style="color: white; text-decoration: none;">Admisión</a></p>
+                <p><a href="#contacto" style="color: white; text-decoration: none;">Contacto</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                    <a href="https://facebook.com" target="_blank" style="color: var(--amarillo-oro); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="https://instagram.com" target="_blank" style="color: var(--amarillo-oro); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com" target="_blank" style="color: var(--amarillo-oro); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="https://youtube.com" target="_blank" style="color: var(--amarillo-oro); font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                    <a href="https://tiktok.com" target="_blank" style="color: var(--amarillo-oro); font-size: 1.5rem;"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p>&copy; 2025 Colegio Chavín de Huántar Pre-Policial Militar. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Asistente Virtual -->
+    <div class="chat-button" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div>
+                <strong>Asistente Virtual</strong>
+                <p style="font-size: 0.85rem; opacity: 0.9;">Estamos aquí para ayudarte</p>
+            </div>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot">
+                ¡Hola! 👋 Soy el asistente virtual del Colegio Chavín de Huántar. ¿En qué puedo ayudarte hoy?
+                <br><br>
+                Puedes preguntarme sobre:
+                <br>• Proceso de admisión
+                <br>• Programas académicos
+                <br>• Agendar una visita
+                <br>• Costos y pensiones
+                <br>• Requisitos de ingreso
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu mensaje...">
+            <button class="chat-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Chat
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('active');
+        }
+
+        // Chat Bot
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Mensaje del usuario
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-message user';
+            userMessage.textContent = message;
+            messagesContainer.appendChild(userMessage);
+            
+            input.value = '';
+            
+            // Respuesta del bot
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'chat-message bot';
+                botMessage.innerHTML = getBotResponse(message.toLowerCase());
+                messagesContainer.appendChild(botMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            if (message.includes('admision') || message.includes('admisión') || message.includes('inscri')) {
+                return '📋 <strong>Proceso de Admisión:</strong><br><br>1. Llenar formulario de inscripción<br>2. Presentar documentos requeridos<br>3. Examen de admisión<br>4. Entrevista personal<br>5. Evaluación física<br><br>¿Deseas agendar una cita de admisión? <a href="mailto:admision@chavindelhuantar.edu.pe?subject=Solicitud de Cita de Admisión&body=Nombre:%0D%0ATeléfono:%0D%0AFecha preferida:%0D%0A" style="color: var(--amarillo-oro);">Haz clic aquí para enviar un correo</a>';
+            }
+            
+            if (message.includes('costo') || message.includes('pension') || message.includes('precio') || message.includes('pago')) {
+                return '💰 <strong>Información de Pensiones:</strong><br><br>• Matrícula: S/. 500<br>• Pensión mensual: S/. 450<br>• Incluye uniformes y materiales<br><br>Para más detalles, contáctanos al +51 1 234 5678 o envía un correo a <a href="mailto:info@chavindelhuantar.edu.pe" style="color: var(--amarillo-oro);">info@chavindelhuantar.edu.pe</a>';
+            }
+            
+            if (message.includes('visita') || message.includes('conocer') || message.includes('tour')) {
+                return '🏫 <strong>Agendar una Visita:</strong><br><br>¡Nos encantaría que conozcas nuestras instalaciones!<br><br>Horarios de visita:<br>• Lunes a Viernes: 9:00 AM - 5:00 PM<br>• Sábados: 9:00 AM - 1:00 PM<br><br><a href="mailto:visitas@chavindelhuantar.edu.pe?subject=Solicitud de Visita&body=Nombre:%0D%0ATeléfono:%0D%0AFecha preferida:%0D%0AHora preferida:%0D%0A" style="color: var(--amarillo-oro);">Agenda tu visita por correo</a> o llámanos al +51 1 234 5678';
+            }
+            
+            if (message.includes('programa') || message.includes('curso') || message.includes('estudia')) {
+                return '📚 <strong>Nuestros Programas:</strong><br><br>• Formación Académica Integral<br>• Entrenamiento Físico<br>• Orden Cerrado<br>• Desarrollo de Liderazgo<br>• Primeros Auxilios<br>• Valores Cívicos y Patrióticos<br><br>¿Sobre qué programa deseas más información?';
+            }
+            
+            if (message.includes('requisito') || message.includes('documento') || message.includes('necesito')) {
+                return '📄 <strong>Requisitos de Ingreso:</strong><br><br>• Partida de nacimiento<br>• DNI del postulante<br>• DNI de los padres<br>• 4 fotos tamaño carnet<br>• Certificado de estudios<br>• Certificado médico<br>• Ficha de inscripción<br><br>Para más detalles: <a href="mailto:admision@chavindelhuantar.edu.pe" style="color: var(--amarillo-oro);">admision@chavindelhuantar.edu.pe</a>';
+            }
+
+            if (message.includes('horario') || message.includes('hora')) {
+                return '⏰ <strong>Horarios:</strong><br><br>• Primaria: 7:30 AM - 2:30 PM<br>• Secundaria: 7:30 AM - 3:30 PM<br><br>Incluye formación militar, clases académicas y entrenamiento físico.';
+            }
+
+            if (message.includes('contacto') || message.includes('telefono') || message.includes('correo')) {
+                return '📞 <strong>Información de Contacto:</strong><br><br>📍 Dirección: Av. Principal 123, Lima<br>☎️ Teléfono: +51 1 234 5678<br>📧 Email: <a href="mailto:info@chavindelhuantar.edu.pe" style="color: var(--amarillo-oro);">info@chavindelhuantar.edu.pe</a><br><br>¡Estamos para servirte!';
+            }
+            
+            return 'Gracias por tu mensaje. Para una atención personalizada, puedes:<br><br>• Llamarnos al +51 1 234 5678<br>• Escribirnos a <a href="mailto:info@chavindelhuantar.edu.pe" style="color: var(--amarillo-oro);">info@chavindelhuantar.edu.pe</a><br>• Visitarnos en Av. Principal 123, Lima<br><br>¿En qué más puedo ayudarte?';
+        }
+
+        // Enter key para enviar mensaje
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const asunto = document.getElementById('asunto').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            // Crear enlace mailto
+            const mailtoLink = `mailto:admision@chavindelhuantar.edu.pe?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(
+                `Nombre: ${nombre}\nEmail: ${email}\nTeléfono: ${telefono}\n\nMensaje:\n${mensaje}`
+            )}`;
+            
+            window.location.href = mailtoLink;
+            
+            alert('¡Gracias por contactarnos! Se abrirá tu cliente de correo para enviar el mensaje.');
+            this.reset();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
